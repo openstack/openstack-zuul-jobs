@@ -1901,6 +1901,36 @@
               - stable/2025.2
 
 - project-template:
+    name: translation-jobs-master-only-weblate
+    description: |
+      Sync translations to weblate translation server and back
+      again for **master** only.
+
+      This is intended for official OpenStack projects that have
+      translations set up.
+    periodic:
+      jobs:
+        - propose-translation-update-weblate:
+            branches: master
+
+- project-template:
+    name: translation-jobs-master-stable-to-weblate
+    description: |
+      Sync translations to weblate translation server and back
+      again for **master** and translated stable branches.
+
+      This is intended for official OpenStack projects that have
+      translations set up.
+    periodic:
+      jobs:
+        - propose-translation-update-weblate:
+            branches:
+              - master
+              - stable/2026.2
+              - stable/2026.1
+              - stable/2025.2
+
+- project-template:
     name: openstack-specs-jobs
     description: |
       Runs jobs to build documents for a specs repository and publishes the
