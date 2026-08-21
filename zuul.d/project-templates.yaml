@@ -675,6 +675,11 @@
             branches:
               - master
             voting: true
+        # py3.16 testing is added as non voting in 2027.1 release.
+        - openstack-tox-py316:
+            branches:
+              - master
+            voting: false
     gate:
       jobs:
         # py3.14 testing is added as voting from 2026.2 release onwards for
