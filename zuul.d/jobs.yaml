@@ -431,6 +431,8 @@
     parent: openstack-tox
     nodeset: debian-trixie-8GB
     timeout: 2400
+    branches:
+      regex: ^.*/(2026.1|2026.2)$
     description: |
 
       Run unit tests for an OpenStack Python project under cPython
@@ -442,6 +444,26 @@
       tox_envlist: py314
       bindep_profile: test py314
       python_use_pyenv: True
+      python_version: '3.14'
+
+- job:
+    name: openstack-tox-py314
+    parent: openstack-tox
+    nodeset: ubuntu-resolute-8GB
+    timeout: 2400
+    branches:
+      regex: ^.*/(2026.1|2026.2)$
+      negate: true
+    description: |
+
+      Run unit tests for an OpenStack Python project under cPython
+      version 3.14.
+
+      Uses tox with the ``py314`` environment.
+    irrelevant-files: *common-irrelevant-files
+    vars:
+      tox_envlist: py314
+      bindep_profile: test py314
       python_version: '3.14'
 
 - job:
@@ -836,6 +858,8 @@
     name: openstack-tox-functional-py314
     parent: openstack-tox
     nodeset: debian-trixie-8GB
+    branches:
+      regex: ^.*/(2026.1|2026.2)$
     description: |
       Run tox-based functional tests for an OpenStack Python project
       under cPython version 3.14.
@@ -846,6 +870,24 @@
       tox_envlist: functional-py314
       bindep_profile: test py314
       python_use_pyenv: True
+      python_version: '3.14'
+
+- job:
+    name: openstack-tox-functional-py314
+    parent: openstack-tox
+    nodeset: ubuntu-resolute-8GB
+    branches:
+      regex: ^.*/(2026.1|2026.2)$
+      negate: true
+    description: |
+      Run tox-based functional tests for an OpenStack Python project
+      under cPython version 3.14.
+
+      Uses tox with the ``functional-py314`` environment.
+    irrelevant-files: *common-irrelevant-files
+    vars:
+      tox_envlist: functional-py314
+      bindep_profile: test py314
       python_version: '3.14'
 
 - job:
